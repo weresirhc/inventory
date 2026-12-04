@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snack Inventory</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Inventory">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1d4d36">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADGUlEQVR42u3bPVLyUBSA4UPG0VWIu4BKWyuptHdp9lrZ2WrlMnQXWlkw4/gDQTAh5948b/vNJ5A83PxxJscXs5BW1dgEgkNwCA7BITgEh+AQHIJDcEhwCA7BITgEh+AQHIJDcAgOCQ7Bod07qPvjPR0e9f0Sp+9vcGDR9kJVEmnIKPQV4ShpP9XnoyGDD1crGjeODF/cmhYPK4fgEByKMdwEe71/3va/vFyeFfrOp4s5HH1t3NJbfuRsRA6wQKSAc46Ry0i4HRpbhI/UOMjIuU1cyioxjg6/Iid3j4N/nA7fw+CLh5VDWXF0/uUYdvHo/NWHXTwqXDmG8pHhoAZHxv1Un4yo+AfGy721h6ctVbIYxWhCxXvOYUVwCA7BITgEh+CQ4BAcgkNwCA7BITiSlXPkEI4sMviAo23NmC7miMDRdjThA44wYxd+JrjVsvEXGTcPt328n+vzKzgKltETi69/vBQiTa2XozuvGSoSx98vR3c+3+x12djzq4z0hLR936/7V8tGtTh+7PJ1tyvIGB2Odbv8t5h/ytjPqaIT0j3dlth4emHN2LnJ8cWsoJtRLWtDt5cnee5zDHgztzAcW22sOtaMAXE0td75djQZ6aWsHQ/HBh8tROjxVHY1AjLg+EbhcyEhA47VSwUZcAgOwSE4BIfgCA8p4DDxBoeJN5l4c4iBIzzXDUNNJt7gMPHmsGLiDQ4TbybeTLxZOUy8wWHizcSbiTeFiTcTbybewsNkE2+OJnDY8XCYeIPDxBscJt7gMPEGh+AQHDaB4BAcgiNMvMFh4g0OE29wmHiDIzzXDRNvJt7CxJuJtzDxZuJNJt5MvJl4s2yYeCPDxJuJNzhMvIWJNxNvJt5MvJl4M/HmhNSTEThMvMnEm0y8ycQbGXAIDsEhOASH4BAcgkOCQ3CoBhxmVjNvHyuHEuOweKTdMlYO5cZh8ci5TRrbgowCDit8ZNsOA8+thJ8HJ/56ZMQxQiI5V828OOScQ3AIDsEhOASHBIfgEByCQ3AIDsEhOASH4JDgEByCQ3AIDsEhOASH4BAcUkREfAAThZACYMUIagAAAABJRU5ErkJggg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: practical, shift-ready, no fuss
+IDEA: a count sheet on a clipboard
+PICTURE: the table itself, with the copy buttons right above it
+COLOUR and TYPE: white sheet, deep green header band, tomato accent; Archivo + Inter
+LAYOUT: title band, copy buttons, the sheet, then the add-item card; one column on phones
+*/
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f2,#101512);--sheet:light-dark(#ffffff,#18201b);--ink:light-dark(#14201a,#e9efe9);--muted:light-dark(#5b6b62,#9aaba1);--line:light-dark(#e2e7e3,#2a352e);--band:#1d4d36;--acc:#e0533d;--sec:light-dark(#eef3ef,#1f2a23);--secink:light-dark(#1d4d36,#8fd1ad)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:calc(env(safe-area-inset-top) + 24px) max(5vw,16px,env(safe-area-inset-right)) 22px max(5vw,16px,env(safe-area-inset-left))}
+h1{font:700 clamp(28px,6vw,40px)/1.05 Archivo,system-ui,sans-serif;margin:0 0 6px;text-wrap:balance}
+h2{font:700 20px/1.2 Archivo,system-ui,sans-serif;margin:0 0 12px}
+header p{margin:0;opacity:.85;font-size:15px}
+main{max-width:760px;margin:0 auto;padding:18px max(4vw,12px) calc(48px + env(safe-area-inset-bottom))}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+button,select,input{font:16px Inter,system-ui,sans-serif;color:var(--ink)}
+button{font-weight:600;min-height:46px;padding:0 18px;border-radius:12px;border:0;cursor:pointer}
+.pri{background:var(--acc);color:#fff;flex:1 1 150px}
+.sec-btn{background:var(--band);color:#fff;flex:1 1 150px}
+.ghost{background:transparent;border:1.5px solid var(--line);flex:0 0 auto}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.msgrow{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-height:21px}
+#msg{font-size:14px;color:var(--muted)}
+#undo{min-height:38px;padding:0 14px;font-size:14px}
+.panel{padding:16px;margin-bottom:14px;border:1.5px solid var(--acc)}
+.panel p{margin:0 0 10px}
+.panel .hint{margin:12px 0 0}
+.card{background:var(--sheet);border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.06);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;font-weight:600;color:var(--muted)}
+th.n,td.n{text-align:right;width:72px;white-space:nowrap}
+tr.sh td{background:var(--sec);font:700 14px Archivo,system-ui,sans-serif;letter-spacing:.02em;color:var(--secink)}
+tr.empty td{color:var(--muted);font-size:14px}
+td.d{font-weight:600}td.d.neg{color:var(--acc)}
+td.n input{width:60px;text-align:right;padding:8px;border:1.5px solid var(--line);border-radius:8px;background:transparent}
+.x{display:none;width:52px;text-align:center}
+body.editing .x{display:table-cell}
+.rm{min-height:40px;width:40px;padding:0;background:transparent;color:var(--acc);font-size:22px;line-height:1;border:1.5px solid var(--line)}
+.add{margin-top:22px;padding:18px}
+.add h3{font-size:14px;font-weight:600;color:var(--muted);margin:16px 0 8px}
+.add h3:first-of-type{margin-top:0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row>*{min-height:46px}
+.add select,.add input{border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:var(--sheet)}
+#pick{flex:1 1 240px}
+#nName{flex:1 1 100%}
+#nSec{flex:1 1 150px}
+#nStart{flex:0 0 96px}
+.row .sec-btn,.row .pri{flex:1 1 120px}
+.tip{font-size:14px;color:var(--muted);margin-top:14px}
+.hint{font-size:14px;color:var(--muted);margin:0 0 10px}
+textarea{display:block;width:100%;min-height:112px;font:16px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--sheet);border:1.5px solid var(--line);border-radius:10px;padding:12px;resize:vertical;margin-bottom:10px}
+textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.lab{display:flex;align-items:center;font-size:14px;color:var(--muted);flex:0 0 auto}
+#dSec{flex:1 1 150px}
+#prev{margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--line)}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 72px 44px;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.pr input,.pr select{min-height:44px}
+.pr .pc{text-align:right;padding:0 8px}
+.pr .rm{min-height:44px;width:44px}
+.pr .pt{grid-column:2/4;align-self:center;font-size:13px;color:var(--muted);line-height:1.25}
+.pt.upd{color:var(--acc)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:480px){th,td{padding:8px 6px}th.n,td.n{width:58px}td.n input{width:52px;padding:8px 6px}td.name{font-size:15px}.x{width:46px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Snack Inventory</h1>
+  <p>Tap any Start or End count to change it. Difference fills in on its own.</p>
+</header>
+<main>
+  <div class="bar">
+    <button id="cNotes" class="pri" type="button">Copy for Notes</button>
+    <button id="cOut" class="sec-btn" type="button">Copy for Outlook</button>
+    <button id="edit" class="ghost" type="button" aria-pressed="false">Edit list</button>
+    <button id="clear" class="ghost" type="button">Clear End</button>
+    <button id="clearAll" class="ghost" type="button" aria-expanded="false" aria-controls="clrPanel">Clear all</button>
+    <div class="msgrow"><span id="msg" role="status"></span><button id="undo" class="ghost" type="button" hidden>Undo</button></div>
+  </div>
+  <div id="zeroPanel" class="card panel" hidden>
+    <p><b id="zTitle"></b></p>
+    <p class="hint" id="zList" style="margin:0 0 12px"></p>
+    <div class="row">
+      <button id="zRemove" class="pri" type="button">Remove and copy</button>
+      <button id="zKeep" class="sec-btn" type="button">Keep and copy</button>
+      <button id="zCancel" class="ghost" type="button">Cancel</button>
+    </div>
+  </div>
+  <div id="clrPanel" class="card panel" hidden>
+    <p><b>What do you want to clear?</b></p>
+    <div class="row">
+      <button id="clrCounts" class="sec-btn" type="button">All counts</button>
+      <button id="clrItems" class="pri" type="button">Whole list</button>
+      <button id="clrCancel" class="ghost" type="button">Cancel</button>
+    </div>
+    <p class="hint">"All counts" blanks every Start and End but keeps the items. "Whole list" empties the table. Your saved items are kept either way.</p>
+  </div>
+  <div class="card">
+    <table>
+      <thead><tr><th>Name</th><th class="n">Start</th><th class="n">End</th><th class="n">Diff</th><th class="x"><span class="sr">Remove</span></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <section class="card add" aria-labelledby="addh">
+    <h2 id="addh">Add item</h2>
+    <h3>Say a bunch at once</h3>
+    <p class="hint">Tap the box, tap the mic on your keyboard, and say each item with its count, like "Cheez-Its 12, Pringles 8, Snickers 10." You can also say "perishables" or "non-perishables" to switch sections.</p>
+    <textarea id="dict" rows="4" placeholder="Cheez-Its 12, Pringles 8, Snickers 10" aria-label="Items to add" autocapitalize="sentences"></textarea>
+    <div class="row">
+      <label class="lab" for="dSec">New items go in</label>
+      <select id="dSec"></select>
+      <button id="review" class="pri" type="button">Review items</button>
+    </div>
+    <div id="prev" hidden>
+      <p class="hint" id="prevNote"></p>
+      <div id="prevRows"></div>
+      <div class="row" style="margin-top:12px">
+        <button id="addAll" class="pri" type="button">Add all</button>
+        <button id="cancelPrev" class="ghost" type="button">Cancel</button>
+      </div>
+    </div>
+    <h3>From your saved items</h3>
+    <div class="row">
+      <select id="pick" aria-label="Saved items"></select>
+      <button id="addSaved" class="sec-btn" type="button">Add</button>
+      <button id="forget" class="ghost" type="button">Forget</button>
+    </div>
+    <h3>New item</h3>
+    <form id="newForm" class="row" autocomplete="off">
+      <input id="nName" type="text" placeholder="Item name" autocapitalize="words" aria-label="Item name">
+      <select id="nSec" aria-label="Section"></select>
+      <input id="nStart" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-num placeholder="Start" aria-label="Start count">
+      <button class="pri" type="submit">Add and save</button>
+    </form>
+  </section>
+  <p class="tip">New items are saved, so next time you can pick them from the saved list. Your counts and saved items stay on this device.</p>
+</main>
+<script>
+{
+const SECS=['Perishables','Non-perishables'];
+const BASE=[
+  {sec:'Perishables'},
+  ['Spaghetti and meatballs',8],['Southern smoked sausage mac & cheese',8],['Bayou shrimp and grits',8],['Turkey provolone wrap',3],['Ham and Swiss wedge',5],['Turkey and pepper jack wedge',5],['Smoky blue rib and sliders',5],['Sweet chili chicken melt',5],['Trolley House cheddar burger',3],['Chicken salad croissant',5],['House smoked barbecue',5],['Chicken Caesar salad with kale',5],['Blackened Chicken Caesar Wrap',5],['Lemon Pepper Wings',5],['Mediterranean Pasta Salad',3],
+  {sec:'Non-perishables'},
+  ['Rice Krispies Treats',20],['Chips Ahoy',10],['Honey bun',10],["Grandma's cookies",10],['Goldfish',10],['Nutter Butter',12],['Oreos',10],['Chili cheese Fritos',12],['Cape Cod',10],['Sour cream and onion Popchips',10],["Lay's Classic",15],['Doritos Nacho Cheese',12],['Lorna Doone',3],['Cheetos',10],['Water',72]
+];
+/* Kept in saved items (not on the list) so they can be added back */
+const EXTRA_SAVED=[{name:'Turkey club wrap',sec:'Perishables',start:'5'},{name:'Mandarin oranges (bags)',sec:'Perishables',start:'2'}];
+const KEY='snack-inv-v3';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const low=s=>String(s).trim().toLowerCase();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const diff=(a,b)=>a===''||b===''||a==null||b==null||isNaN(+a)||isNaN(+b)?'':String((+a)-(+b));
+
+function seed(){
+  const list=[],saved=[];let sec='';
+  BASE.forEach(r=>{
+    if(r.sec){sec=r.sec;return}
+    const start=String(r[1]);
+    list.push({id:uid(),name:r[0],sec,start,end:''});
+    saved.push({name:r[0],sec,start});
+  });
+  const has=n=>saved.some(x=>low(x.name)===low(n));
+  EXTRA_SAVED.forEach(x=>{if(!has(x.name))saved.push({...x})});
+  /* keep any other saved items from the earlier version */
+  try{
+    const old=JSON.parse(localStorage.getItem('snack-inv-v2')||'null');
+    if(old&&Array.isArray(old.saved))old.saved.forEach(x=>{if(x&&x.name&&!has(x.name))saved.push({name:x.name,sec:SECS.includes(x.sec)?x.sec:SECS[0],start:x.start??''})});
+  }catch(e){}
+  return {list,saved};
+}
+let S=null;
+try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+if(!S||!Array.isArray(S.list)||!Array.isArray(S.saved))S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+save();
+
+const $=id=>document.getElementById(id);
+const rows=$('rows'),msg=$('msg'),pick=$('pick');
+const secOpts=sel=>SECS.map(s=>`<option${s===sel?' selected':''}>${esc(s)}</option>`).join('');
+$('nSec').innerHTML=secOpts();
+$('dSec').innerHTML=secOpts();
+
+function render(){
+  rows.innerHTML=SECS.map(sec=>{
+    const items=S.list.filter(x=>x.sec===sec);
+    const head=`<tr class="sh"><td colspan="4">${esc(sec)}</td><td class="x"></td></tr>`;
+    if(!items.length)return head+`<tr class="empty"><td colspan="4">No items yet</td><td class="x"></td></tr>`;
+    return head+items.map(x=>{const d=diff(x.start,x.end);return `<tr data-id="${esc(x.id)}"><td class="name">${esc(x.name)}</td><td class="n"><input data-k="start" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-num aria-label="Start count for ${esc(x.name)}" value="${esc(x.start)}"></td><td class="n"><input data-k="end" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-num aria-label="End count for ${esc(x.name)}" value="${esc(x.end)}"></td><td class="n d${d!==''&&+d<0?' neg':''}">${esc(d)}</td><td class="x"><button class="rm" type="button" aria-label="Remove ${esc(x.name)}">&times;</button></td></tr>`}).join('');
+  }).join('');
+  renderPick();
+}
+function renderPick(){
+  const on=new Set(S.list.map(x=>low(x.name)));
+  const avail=S.saved.map((s,i)=>({s,i})).filter(o=>!on.has(low(o.s.name)));
+  if(!avail.length){pick.innerHTML='<option value="">Everything saved is on the list</option>';pick.disabled=true;return}
+  pick.disabled=false;
+  pick.innerHTML='<option value="">Choose a saved item</option>'+SECS.map(sec=>{
+    const g=avail.filter(o=>o.s.sec===sec).sort((a,b)=>a.s.name.localeCompare(b.s.name));
+    return g.length?`<optgroup label="${esc(sec)}">${g.map(o=>`<option value="${o.i}">${esc(o.s.name)}</option>`).join('')}</optgroup>`:'';
+  }).join('');
+}
+
+rows.addEventListener('input',e=>{
+  const t=e.target;if(t.tagName!=='INPUT')return;
+  const tr=t.closest('tr');const it=S.list.find(x=>x.id===tr.dataset.id);if(!it)return;
+  it[t.dataset.k]=t.value;
+  if(t.dataset.k==='start'){const sv=S.saved.find(s=>low(s.name)===low(it.name));if(sv)sv.start=t.value}
+  const d=diff(it.start,it.end),c=tr.querySelector('.d');c.textContent=d;c.classList.toggle('neg',d!==''&&+d<0);
+  save();
+});
+rows.addEventListener('click',e=>{
+  const b=e.target.closest('.rm');if(!b)return;
+  const id=b.closest('tr').dataset.id;const it=S.list.find(x=>x.id===id);
+  S.list=S.list.filter(x=>x.id!==id);save();render();
+  msg.textContent=it?`Removed ${it.name}. It's still in your saved items.`:'';
+});
+$('edit').addEventListener('click',e=>{
+  const on=document.body.classList.toggle('editing');
+  e.currentTarget.textContent=on?'Done':'Edit list';e.currentTarget.setAttribute('aria-pressed',on);
+});
+let snap=null,undoT=0;
+const undoBtn=$('undo'),panel=$('clrPanel');
+function showUndo(){
+  undoBtn.hidden=false;clearTimeout(undoT);
+  undoT=setTimeout(()=>{undoBtn.hidden=true;snap=null},30000);
+}
+function withUndo(text){msg.textContent=text;showUndo()}
+const takeSnap=()=>{snap=JSON.stringify(S.list)};
+const closePanel=()=>{panel.hidden=true;$('clearAll').setAttribute('aria-expanded','false')};
+$('clear').addEventListener('click',()=>{takeSnap();S.list.forEach(x=>x.end='');save();render();withUndo('End counts cleared.')});
+$('clearAll').addEventListener('click',()=>{panel.hidden=!panel.hidden;$('clearAll').setAttribute('aria-expanded',String(!panel.hidden))});
+$('clrCancel').addEventListener('click',closePanel);
+$('clrCounts').addEventListener('click',()=>{takeSnap();S.list.forEach(x=>{x.start='';x.end=''});save();render();closePanel();withUndo('All counts cleared.')});
+$('clrItems').addEventListener('click',()=>{takeSnap();S.list=[];save();render();closePanel();withUndo('List cleared. Add items back from the bottom of the page.')});
+undoBtn.addEventListener('click',()=>{
+  if(snap){try{S.list=JSON.parse(snap)}catch(e){}save();render();msg.textContent='Undone.'}
+  snap=null;undoBtn.hidden=true;clearTimeout(undoT);
+});
+
+$('addSaved').addEventListener('click',()=>{
+  if(pick.value===''){msg.textContent='Pick a saved item first.';return}
+  const s=S.saved[+pick.value];if(!s)return;
+  S.list.push({id:uid(),name:s.name,sec:s.sec,start:s.start??'',end:''});save();render();
+  msg.textContent=`Added ${s.name}.`;
+});
+$('forget').addEventListener('click',()=>{
+  if(pick.value===''){msg.textContent='Pick a saved item to forget.';return}
+  const s=S.saved[+pick.value];S.saved.splice(+pick.value,1);save();renderPick();
+  msg.textContent=s?`${s.name} removed from saved items.`:'';
+});
+$('newForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('nName').value.trim(),sec=$('nSec').value,start=$('nStart').value.trim();
+  if(!name){msg.textContent='Type an item name first.';$('nName').focus();return}
+  if(S.list.some(x=>low(x.name)===low(name))){msg.textContent=`${name} is already on the list.`;return}
+  S.list.push({id:uid(),name,sec,start,end:''});
+  const sv=S.saved.find(s=>low(s.name)===low(name));
+  if(sv){sv.sec=sec;sv.start=start}else S.saved.push({name,sec,start});
+  save();render();$('nName').value='';$('nStart').value='';
+  msg.textContent=`Added and saved ${name}.`;
+});
+
+/* ---- Dictation: turn spoken text into items ---- */
+const W={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,dozen:12};
+const UNIT_ADD=['bag','bags','box','boxes','case','cases','pack','packs','can','cans','bottle','bottles','tray','trays'];
+const UNIT_SKIP=['each','count','ct','pieces','pcs','units'];
+const key=s=>low(s).replace(/[^a-z0-9]/g,'').replace(/s$/,'');
+function toNum(tok){
+  const t=low(tok).replace(/[^a-z0-9-]/g,'');
+  if(/^\d+$/.test(t))return parseInt(t,10);
+  if(W[t]!=null)return W[t];
+  const m=t.match(/^([a-z]+)-([a-z]+)$/);
+  if(m&&W[m[1]]>=20&&W[m[1]]%10===0&&W[m[2]]>0&&W[m[2]]<10)return W[m[1]]+W[m[2]];
+  return null;
+}
+function secAt(toks,i){
+  const t=low(toks[i]||'').replace(/[^a-z-]/g,'');
+  if(t==='perishables'||t==='perishable')return ['Perishables',1];
+  if(/^non-?perishables?$/.test(t))return ['Non-perishables',1];
+  if(t==='non'&&/^perishables?$/.test(low(toks[i+1]||'').replace(/[^a-z]/g,'')))return ['Non-perishables',2];
+  return null;
+}
+function tidy(n){
+  n=n.replace(/\s+/g,' ').trim().replace(/^(and|&|then|also|plus)\s+/i,'').replace(/\s+(and|&|a|an|about|x)$/i,'').trim();
+  return n?n.charAt(0).toUpperCase()+n.slice(1):'';
+}
+function parse(text,defSec){
+  const out=[];let sec=defSec;
+  const emit=(name,count)=>{name=tidy(name);if(name)out.push({name,count:count==null?'':String(count),sec})};
+  text.split(/\n+/).forEach(line=>{
+    line=line.trim();if(!line)return;
+    const toks=line.replace(/(\d+)/g,' $1 ').replace(/[,.;:!?]/g,' ').split(/\s+/).filter(Boolean);
+    if(!toks.some(t=>toNum(t)!=null)){
+      line.split(/[,;]+/).forEach(part=>{
+        const pt=part.replace(/[.!?]/g,' ').split(/\s+/).filter(Boolean);
+        let i=0;const s=secAt(pt,0);if(s){sec=s[0];i=s[1]}
+        emit(pt.slice(i).join(' '),null);
+      });
+      return;
+    }
+    const countFirst=toNum(toks[0])!=null;
+    let cur=[],pend=null;
+    for(let i=0;i<toks.length;i++){
+      if(!cur.length){const s=secAt(toks,i);if(s){sec=s[0];i+=s[1]-1;continue}}
+      let n=toNum(toks[i]);
+      if(n!=null){
+        const nx=toNum(toks[i+1]||'');
+        if(n>=20&&n<100&&n%10===0&&nx!=null&&nx>0&&nx<10){n+=nx;i++}
+        if(countFirst){if(pend!=null||cur.length)emit(cur.join(' '),pend);cur=[];pend=n;continue}
+        if(!cur.length)continue;
+        let name=cur.join(' ');cur=[];
+        const u=low(toks[i+1]||'').replace(/[^a-z]/g,'');
+        if(UNIT_ADD.includes(u)){name+=` (${({bag:'bags',box:'boxes',case:'cases',pack:'packs',can:'cans',bottle:'bottles',tray:'trays'})[u]||u})`;i++}
+        else if(UNIT_SKIP.includes(u))i++;
+        emit(name,n);continue;
+      }
+      cur.push(toks[i]);
+    }
+    if(cur.length||pend!=null)emit(cur.join(' '),pend);
+  });
+  return out;
+}
+function status(name){
+  const k=key(name);if(!k)return {kind:'none'};
+  const item=S.list.find(x=>key(x.name)===k);if(item)return {kind:'list',item};
+  const sv=S.saved.find(s=>key(s.name)===k);if(sv)return {kind:'saved',sv};
+  return {kind:'new'};
+}
+const stText=st=>st.kind==='list'?`Already on the list. Start will update.`:st.kind==='saved'?`Saved item: ${st.sv.name}`:st.kind==='new'?'New, will be saved':'';
+const prevRows=$('prevRows');
+function showPreview(items){
+  prevRows.innerHTML=items.map(it=>{
+    const st=status(it.name);
+    const name=st.kind==='saved'?st.sv.name:st.kind==='list'?st.item.name:it.name;
+    const sec=st.kind==='saved'?st.sv.sec:st.kind==='list'?st.item.sec:it.sec;
+    return `<div class="pr"><input class="pn" type="text" value="${esc(name)}" aria-label="Item name"><input class="pc" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-num value="${esc(it.count)}" placeholder="Start" aria-label="Start count"><button class="rm" type="button" aria-label="Remove from this batch">&times;</button><select class="ps" aria-label="Section">${secOpts(sec)}</select><span class="pt${st.kind==='list'?' upd':''}">${esc(stText(st))}</span></div>`;
+  }).join('');
+  $('prevNote').textContent=`Found ${items.length} item${items.length===1?'':'s'}. Fix anything that looks off, then tap Add all.`;
+  $('prev').hidden=false;
+}
+$('review').addEventListener('click',()=>{
+  const items=parse($('dict').value,$('dSec').value);
+  if(!items.length){msg.textContent='Say or type some items in the box first.';$('dict').focus();return}
+  showPreview(items);
+  try{$('prev').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
+});
+prevRows.addEventListener('input',e=>{
+  if(!e.target.classList.contains('pn'))return;
+  const row=e.target.closest('.pr'),st=status(e.target.value),pt=row.querySelector('.pt');
+  pt.textContent=stText(st);pt.classList.toggle('upd',st.kind==='list');
+});
+prevRows.addEventListener('click',e=>{
+  const b=e.target.closest('.rm');if(!b)return;b.closest('.pr').remove();
+  if(!prevRows.children.length)$('prev').hidden=true;
+});
+$('cancelPrev').addEventListener('click',()=>{$('prev').hidden=true;prevRows.innerHTML=''});
+$('addAll').addEventListener('click',()=>{
+  let added=0,updated=0;
+  prevRows.querySelectorAll('.pr').forEach(r=>{
+    const name=tidy(r.querySelector('.pn').value),count=r.querySelector('.pc').value.trim(),sec=r.querySelector('.ps').value;
+    if(!name)return;
+    const st=status(name);
+    if(st.kind==='list'){if(count!=='')st.item.start=count;updated++;}
+    else{S.list.push({id:uid(),name:st.kind==='saved'?st.sv.name:name,sec,start:count,end:''});added++;}
+    const sv=S.saved.find(s=>key(s.name)===key(name));
+    if(sv){if(st.kind!=='list')sv.sec=sec;if(count!=='')sv.start=count}
+    else S.saved.push({name,sec,start:count});
+  });
+  save();render();
+  $('prev').hidden=true;prevRows.innerHTML='';$('dict').value='';
+  msg.textContent=`Added ${added} item${added===1?'':'s'}${updated?`, updated ${updated}`:''}.`;
+  try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}
+});
+
+const today=()=>new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+function notesHTML(){
+  const c='border:1px solid #999;padding:4px 8px;';
+  let h=`<table style="border-collapse:collapse"><tr><th style="${c}">Name</th><th style="${c}">Start</th><th style="${c}">End</th><th style="${c}">Difference</th></tr>`;
+  SECS.forEach(sec=>{
+    h+=`<tr><td style="${c}"><b>${esc(sec.toUpperCase())}</b></td><td style="${c}"></td><td style="${c}"></td><td style="${c}"></td></tr>`;
+    S.list.filter(x=>x.sec===sec).forEach(x=>{h+=`<tr><td style="${c}">${esc(x.name)}</td><td style="${c}">${esc(x.start)}</td><td style="${c}">${esc(x.end)}</td><td style="${c}">${esc(diff(x.start,x.end))}</td></tr>`});
+  });
+  return h+'</table>';
+}
+function outlookHTML(){
+  const f='font-family:Calibri,Arial,Helvetica,sans-serif;font-size:14px;';
+  const td=f+'border:1px solid #c9d3cd;padding:6px 10px;color:#14201a;';
+  const num=td+'text-align:right;';
+  const th=f+'border:1px solid #1d4d36;padding:6px 10px;background:#1d4d36;color:#ffffff;font-weight:bold;';
+  let h=`<p style="${f}margin:0 0 8px 0;"><b>Snack Inventory</b>, ${esc(today())}</p><table cellspacing="0" cellpadding="0" style="border-collapse:collapse;${f}"><tr><th style="${th}text-align:left;">Name</th><th style="${th}text-align:right;">Start</th><th style="${th}text-align:right;">End</th><th style="${th}text-align:right;">Difference</th></tr>`;
+  SECS.forEach(sec=>{
+    h+=`<tr><td colspan="4" style="${td}background:#eef3ef;font-weight:bold;color:#1d4d36;">${esc(sec)}</td></tr>`;
+    S.list.filter(x=>x.sec===sec).forEach(x=>{h+=`<tr><td style="${td}">${esc(x.name)}</td><td style="${num}">${esc(x.start)}</td><td style="${num}">${esc(x.end)}</td><td style="${num}">${esc(diff(x.start,x.end))}</td></tr>`});
+  });
+  return h+'</table>';
+}
+function tsv(title){
+  const out=[];if(title)out.push(title,'');out.push('Name\tStart\tEnd\tDifference');
+  SECS.forEach(sec=>{out.push(sec.toUpperCase()+'\t\t\t');S.list.filter(x=>x.sec===sec).forEach(x=>out.push([x.name,x.start,x.end,diff(x.start,x.end)].join('\t')))});
+  return out.join('\n');
+}
+function viaSelection(html){
+  const box=document.createElement('div');box.style.cssText='position:fixed;left:-9999px;top:0;';box.innerHTML=html;document.body.appendChild(box);
+  const sel=window.getSelection(),r=document.createRange();r.selectNodeContents(box);sel.removeAllRanges();sel.addRange(r);
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){ok=false}
+  sel.removeAllRanges();box.remove();return ok;
+}
+async function copyRich(html,text,where,pre=''){
+  try{
+    if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){
+      await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]);
+      msg.textContent=`${pre}Copied. Paste it into ${where}.`;return;
+    }
+  }catch(e){}
+  if(viaSelection(html)){msg.textContent=`${pre}Copied. Paste it into ${where}.`;return}
+  try{await navigator.clipboard.writeText(text);msg.textContent=`${pre}Copied as plain text. Paste it into ${where}.`}
+  catch(e){msg.textContent=`${pre}Copy was blocked here. Open this page in Safari and try again.`}
+}
+const targets={
+  notes:{html:()=>notesHTML(),text:()=>tsv(''),where:'a note'},
+  outlook:{html:()=>outlookHTML(),text:()=>tsv('Snack Inventory, '+today()),where:'an Outlook email'}
+};
+const zeros=()=>S.list.filter(x=>String(x.start??'').trim()!==''&&+x.start===0);
+const zPanel=$('zeroPanel');let pending=null;
+const doCopy=(k,pre)=>{const t=targets[k];return copyRich(t.html(),t.text(),t.where,pre)};
+const closeZero=()=>{zPanel.hidden=true;pending=null};
+function startCopy(k){
+  const z=zeros();
+  if(!z.length){closeZero();doCopy(k,'');return}
+  pending=k;closePanel();
+  $('zTitle').textContent=`${z.length} item${z.length===1?' has':'s have'} a Start count of 0. Remove ${z.length===1?'it':'them'} from the list before copying?`;
+  $('zList').textContent=z.map(x=>x.name).join(', ');
+  zPanel.hidden=false;msg.textContent='';
+  try{zPanel.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
+}
+$('cNotes').addEventListener('click',()=>startCopy('notes'));
+$('cOut').addEventListener('click',()=>startCopy('outlook'));
+$('zRemove').addEventListener('click',async()=>{
+  const k=pending;if(!k)return;
+  const z=new Set(zeros().map(x=>x.id));
+  takeSnap();S.list=S.list.filter(x=>!z.has(x.id));save();render();closeZero();
+  await doCopy(k,`Removed ${z.size} item${z.size===1?'':'s'} with a Start of 0. `);
+  showUndo();
+});
+$('zKeep').addEventListener('click',()=>{const k=pending;if(!k)return;closeZero();doCopy(k,'')});
+$('zCancel').addEventListener('click',closeZero);
+
+/* Count boxes: digits only, and the cursor lands after the number when tapped */
+document.addEventListener('input',e=>{const t=e.target;if(!(t.matches&&t.matches('input[data-num]')))return;const v=t.value.replace(/[^0-9]/g,'');if(v!==t.value)t.value=v},true);
+const toEnd=t=>{try{const L=t.value.length;t.setSelectionRange(L,L)}catch(_){}};
+document.addEventListener('focusin',e=>{const t=e.target;if(!(t.matches&&t.matches('input[data-num]')))return;t._fresh=true;toEnd(t);setTimeout(()=>toEnd(t),0);setTimeout(()=>toEnd(t),80)});
+['mouseup','touchend','click'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t.matches&&t.matches('input[data-num]')&&t._fresh){setTimeout(()=>toEnd(t),0);if(ev==='click')t._fresh=false}}));
+document.addEventListener('focusout',e=>{if(e.target)e.target._fresh=false});
+
+render();
+}
+</script>
+</body>
+</html>
