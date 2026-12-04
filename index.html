@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#1d4d36">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADGUlEQVR42u3bPVLyUBSA4UPG0VWIu4BKWyuptHdp9lrZ2WrlMnQXWlkw4/gDQTAh5948b/vNJ5A83PxxJscXs5BW1dgEgkNwCA7BITgEh+AQHIJDcEhwCA7BITgEh+AQHIJDcAgOCQ7Bod07qPvjPR0e9f0Sp+9vcGDR9kJVEmnIKPQV4ShpP9XnoyGDD1crGjeODF/cmhYPK4fgEByKMdwEe71/3va/vFyeFfrOp4s5HH1t3NJbfuRsRA6wQKSAc46Ry0i4HRpbhI/UOMjIuU1cyioxjg6/Iid3j4N/nA7fw+CLh5VDWXF0/uUYdvHo/NWHXTwqXDmG8pHhoAZHxv1Un4yo+AfGy721h6ctVbIYxWhCxXvOYUVwCA7BITgEh+CQ4BAcgkNwCA7BITiSlXPkEI4sMviAo23NmC7miMDRdjThA44wYxd+JrjVsvEXGTcPt328n+vzKzgKltETi69/vBQiTa2XozuvGSoSx98vR3c+3+x12djzq4z0hLR936/7V8tGtTh+7PJ1tyvIGB2Odbv8t5h/ytjPqaIT0j3dlth4emHN2LnJ8cWsoJtRLWtDt5cnee5zDHgztzAcW22sOtaMAXE0td75djQZ6aWsHQ/HBh8tROjxVHY1AjLg+EbhcyEhA47VSwUZcAgOwSE4BIfgCA8p4DDxBoeJN5l4c4iBIzzXDUNNJt7gMPHmsGLiDQ4TbybeTLxZOUy8wWHizcSbiTeFiTcTbybewsNkE2+OJnDY8XCYeIPDxBscJt7gMPEGh+AQHDaB4BAcgiNMvMFh4g0OE29wmHiDIzzXDRNvJt7CxJuJtzDxZuJNJt5MvJl4s2yYeCPDxJuJNzhMvIWJNxNvJt5MvJl4M/HmhNSTEThMvMnEm0y8ycQbGXAIDsEhOASH4BAcgkOCQ3CoBhxmVjNvHyuHEuOweKTdMlYO5cZh8ci5TRrbgowCDit8ZNsOA8+thJ8HJ/56ZMQxQiI5V828OOScQ3AIDsEhOASHBIfgEByCQ3AIDsEhOASH4JDgEByCQ3AIDsEhOASH4BAcUkREfAAThZACYMUIagAAAABJRU5ErkJggg==">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -51,8 +52,36 @@ tr.sh td{background:var(--sec);font:700 14px Archivo,system-ui,sans-serif;letter
 tr.empty td{color:var(--muted);font-size:14px}
 td.d{font-weight:600}td.d.neg{color:var(--acc)}
 td.n input{width:60px;text-align:right;padding:8px;border:1.5px solid var(--line);border-radius:8px;background:transparent}
-.x{display:none;width:52px;text-align:center}
+.x{display:none;text-align:right;white-space:nowrap;width:1%}
 body.editing .x{display:table-cell}
+body.editing th.n,body.editing td.n{display:none}
+.mv{min-height:40px;width:40px;padding:0;margin-right:6px;background:transparent;border:1.5px solid var(--line);font-size:18px;line-height:1}
+.mv:disabled{opacity:.3}
+tr.tot td{font-weight:700;background:var(--sec);border-top:2px solid var(--ink);border-bottom:0}
+body.editing tr.tot{display:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.tools .ghost{flex:1 1 auto;min-height:40px;padding:0 12px;font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.seg button{min-height:38px;padding:0 14px;border-radius:9px;border:1.5px solid var(--line);background:transparent;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+.bs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bs b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.bsb{grid-column:1/-1;height:6px;border-radius:3px;background:var(--sec);overflow:hidden}
+.bsb i{display:block;height:100%;border-radius:3px;background:var(--acc)}
+details.day{border-bottom:1px solid var(--line)}
+details.day summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;cursor:pointer;font-weight:600;list-style:none}
+details.day summary::-webkit-details-marker{display:none}
+details.day summary span{font-weight:400;font-size:14px;color:var(--muted);white-space:nowrap}
+details.day summary::after{content:"\25BE";color:var(--muted);margin-left:4px}
+details.day[open] summary::after{content:"\25B4"}
+.dt{font-size:14px;margin-bottom:10px}
+.dt th,.dt td{padding:6px 8px}
+.dt td.n,.dt th.n{width:56px}
+.dt tr.sh td{font-size:13px}
+.dayacts{margin-bottom:14px}
+.empty-note{font-size:14px;color:var(--muted);margin:4px 0 6px}
+#backupOut{font:13px/1.4 ui-monospace,Menlo,monospace;min-height:90px;margin-top:10px}
+[hidden]{display:none!important}
 .rm{min-height:40px;width:40px;padding:0;background:transparent;color:var(--acc);font-size:22px;line-height:1;border:1.5px solid var(--line)}
 .add{margin-top:22px;padding:18px}
 .add h3{font-size:14px;font-weight:600;color:var(--muted);margin:16px 0 8px}
@@ -91,9 +120,14 @@ textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   <div class="bar">
     <button id="cNotes" class="pri" type="button">Copy for Notes</button>
     <button id="cOut" class="sec-btn" type="button">Copy for Outlook</button>
-    <button id="edit" class="ghost" type="button" aria-pressed="false">Edit list</button>
-    <button id="clear" class="ghost" type="button">Clear End</button>
-    <button id="clearAll" class="ghost" type="button" aria-expanded="false" aria-controls="clrPanel">Clear all</button>
+    <div class="tools">
+      <button id="edit" class="ghost" type="button" aria-pressed="false">Edit list</button>
+      <button id="newDay" class="ghost" type="button">New day</button>
+      <button id="clear" class="ghost" type="button">Clear End</button>
+      <button id="clearAll" class="ghost" type="button" aria-expanded="false" aria-controls="clrPanel">Clear all</button>
+      <button id="goHist" class="ghost" type="button">History</button>
+      <button id="goBack" class="ghost" type="button">Backup</button>
+    </div>
     <div class="msgrow"><span id="msg" role="status"></span><button id="undo" class="ghost" type="button" hidden>Undo</button></div>
   </div>
   <div id="zeroPanel" class="card panel" hidden>
@@ -116,7 +150,7 @@ textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   </div>
   <div class="card">
     <table>
-      <thead><tr><th>Name</th><th class="n">Start</th><th class="n">End</th><th class="n">Diff</th><th class="x"><span class="sr">Remove</span></th></tr></thead>
+      <thead><tr><th>Name</th><th class="n">Start</th><th class="n">End</th><th class="n">Diff</th><th class="x"><span class="sr">Move or remove</span></th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
@@ -153,7 +187,32 @@ textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
       <button class="pri" type="submit">Add and save</button>
     </form>
   </section>
-  <p class="tip">New items are saved, so next time you can pick them from the saved list. Your counts and saved items stay on this device.</p>
+  <section class="card add" id="history" aria-labelledby="histh">
+    <h2 id="histh">History</h2>
+    <p class="hint">A day is saved each time you copy for Notes or Outlook, or tap New day. One entry per day, and the latest copy wins.</p>
+    <div class="row" style="margin-bottom:6px"><button id="saveToday" class="sec-btn" type="button">Save today now</button></div>
+    <h3>Best sellers</h3>
+    <div class="seg" role="group" aria-label="Best sellers range">
+      <button type="button" data-r="7">Last 7 days</button>
+      <button type="button" data-r="30">Last 30 days</button>
+      <button type="button" data-r="0">All</button>
+    </div>
+    <div id="best"></div>
+    <h3>Saved days</h3>
+    <div id="days"></div>
+  </section>
+
+  <section class="card add" id="backup" aria-labelledby="backh">
+    <h2 id="backh">Backup</h2>
+    <p class="hint">Copies your list, saved items and history as one block of text. Paste it into a note or email it to yourself. <span id="lastBk"></span></p>
+    <div class="row"><button id="copyBk" class="pri" type="button">Copy backup</button></div>
+    <textarea id="backupOut" readonly hidden aria-label="Backup text"></textarea>
+    <h3 style="margin-top:18px">Restore</h3>
+    <p class="hint">Paste a backup here to bring everything back. This replaces what's on this phone now.</p>
+    <textarea id="restoreIn" placeholder="Paste a backup here" aria-label="Backup to restore"></textarea>
+    <div class="row"><button id="restoreBtn" class="sec-btn" type="button">Restore</button></div>
+  </section>
+  <p class="tip">Everything stays on this phone. Copy a backup now and then so you never lose your list.</p>
 </main>
 <script>
 {
@@ -192,6 +251,8 @@ function seed(){
 let S=null;
 try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
 if(!S||!Array.isArray(S.list)||!Array.isArray(S.saved))S=seed();
+if(!Array.isArray(S.history))S.history=[];
+if(![7,30,0].includes(S.bestRange))S.bestRange=7;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 save();
 
@@ -202,13 +263,28 @@ $('nSec').innerHTML=secOpts();
 $('dSec').innerHTML=secOpts();
 
 function render(){
+  const ed=document.body.classList.contains('editing'),cs=ed?1:4;
   rows.innerHTML=SECS.map(sec=>{
     const items=S.list.filter(x=>x.sec===sec);
-    const head=`<tr class="sh"><td colspan="4">${esc(sec)}</td><td class="x"></td></tr>`;
-    if(!items.length)return head+`<tr class="empty"><td colspan="4">No items yet</td><td class="x"></td></tr>`;
-    return head+items.map(x=>{const d=diff(x.start,x.end);return `<tr data-id="${esc(x.id)}"><td class="name">${esc(x.name)}</td><td class="n"><input data-k="start" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-num aria-label="Start count for ${esc(x.name)}" value="${esc(x.start)}"></td><td class="n"><input data-k="end" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-num aria-label="End count for ${esc(x.name)}" value="${esc(x.end)}"></td><td class="n d${d!==''&&+d<0?' neg':''}">${esc(d)}</td><td class="x"><button class="rm" type="button" aria-label="Remove ${esc(x.name)}">&times;</button></td></tr>`}).join('');
-  }).join('');
+    const head=`<tr class="sh"><td colspan="${cs}">${esc(sec)}</td><td class="x"></td></tr>`;
+    if(!items.length)return head+`<tr class="empty"><td colspan="${cs}">No items yet</td><td class="x"></td></tr>`;
+    return head+items.map((x,ix)=>{const d=diff(x.start,x.end);return `<tr data-id="${esc(x.id)}"><td class="name">${esc(x.name)}</td>${ed?'':`<td class="n"><input data-k="start" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-num aria-label="Start count for ${esc(x.name)}" value="${esc(x.start)}"></td><td class="n"><input data-k="end" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" data-num aria-label="End count for ${esc(x.name)}" value="${esc(x.end)}"></td><td class="n d${d!==''&&+d<0?' neg':''}">${esc(d)}</td>`}<td class="x"><button class="mv" type="button" data-d="-1" aria-label="Move ${esc(x.name)} up"${ix===0?' disabled':''}>&uarr;</button><button class="mv" type="button" data-d="1" aria-label="Move ${esc(x.name)} down"${ix===items.length-1?' disabled':''}>&darr;</button><button class="rm" type="button" aria-label="Remove ${esc(x.name)}">&times;</button></td></tr>`}).join('');
+  }).join('')+(ed?'':`<tr class="tot"><td>Total</td><td class="n" id="totS"></td><td class="n" id="totE"></td><td class="n" id="totD"></td><td class="x"></td></tr>`);
+  paintTotals();
   renderPick();
+}
+function totals(items){
+  let s=0,e=0,d=0,hs=false,he=false,hd=false;
+  items.forEach(x=>{
+    if(String(x.start??'').trim()!==''&&!isNaN(+x.start)){s+=+x.start;hs=true}
+    if(String(x.end??'').trim()!==''&&!isNaN(+x.end)){e+=+x.end;he=true}
+    const v=diff(x.start,x.end);if(v!==''){d+=+v;hd=true}
+  });
+  return {s:hs?String(s):'',e:he?String(e):'',d:hd?String(d):''};
+}
+function paintTotals(){
+  const t=totals(S.list),a=$('totS');if(!a)return;
+  a.textContent=t.s;$('totE').textContent=t.e;$('totD').textContent=t.d;
 }
 function renderPick(){
   const on=new Set(S.list.map(x=>low(x.name)));
@@ -227,9 +303,19 @@ rows.addEventListener('input',e=>{
   it[t.dataset.k]=t.value;
   if(t.dataset.k==='start'){const sv=S.saved.find(s=>low(s.name)===low(it.name));if(sv)sv.start=t.value}
   const d=diff(it.start,it.end),c=tr.querySelector('.d');c.textContent=d;c.classList.toggle('neg',d!==''&&+d<0);
-  save();
+  S.editedOn=dayKey();paintTotals();save();
 });
 rows.addEventListener('click',e=>{
+  const mv=e.target.closest('.mv');
+  if(mv){
+    const id=mv.closest('tr').dataset.id,d=+mv.dataset.d,i=S.list.findIndex(x=>x.id===id);if(i<0)return;
+    const sec=S.list[i].sec;let j=i+d;
+    while(j>=0&&j<S.list.length&&S.list[j].sec!==sec)j+=d;
+    if(j<0||j>=S.list.length)return;
+    [S.list[i],S.list[j]]=[S.list[j],S.list[i]];save();render();
+    const nb=rows.querySelector(`tr[data-id="${id}"] .mv[data-d="${d}"]`);if(nb&&!nb.disabled)nb.focus();
+    return;
+  }
   const b=e.target.closest('.rm');if(!b)return;
   const id=b.closest('tr').dataset.id;const it=S.list.find(x=>x.id===id);
   S.list=S.list.filter(x=>x.id!==id);save();render();
@@ -237,7 +323,7 @@ rows.addEventListener('click',e=>{
 });
 $('edit').addEventListener('click',e=>{
   const on=document.body.classList.toggle('editing');
-  e.currentTarget.textContent=on?'Done':'Edit list';e.currentTarget.setAttribute('aria-pressed',on);
+  e.currentTarget.textContent=on?'Done':'Edit list';e.currentTarget.setAttribute('aria-pressed',on);render();
 });
 let snap=null,undoT=0;
 const undoBtn=$('undo'),panel=$('clrPanel');
@@ -246,7 +332,7 @@ function showUndo(){
   undoT=setTimeout(()=>{undoBtn.hidden=true;snap=null},30000);
 }
 function withUndo(text){msg.textContent=text;showUndo()}
-const takeSnap=()=>{snap=JSON.stringify(S.list)};
+const takeSnap=(full=false)=>{snap={full,data:JSON.stringify(full?S:S.list)}};
 const closePanel=()=>{panel.hidden=true;$('clearAll').setAttribute('aria-expanded','false')};
 $('clear').addEventListener('click',()=>{takeSnap();S.list.forEach(x=>x.end='');save();render();withUndo('End counts cleared.')});
 $('clearAll').addEventListener('click',()=>{panel.hidden=!panel.hidden;$('clearAll').setAttribute('aria-expanded',String(!panel.hidden))});
@@ -254,7 +340,7 @@ $('clrCancel').addEventListener('click',closePanel);
 $('clrCounts').addEventListener('click',()=>{takeSnap();S.list.forEach(x=>{x.start='';x.end=''});save();render();closePanel();withUndo('All counts cleared.')});
 $('clrItems').addEventListener('click',()=>{takeSnap();S.list=[];save();render();closePanel();withUndo('List cleared. Add items back from the bottom of the page.')});
 undoBtn.addEventListener('click',()=>{
-  if(snap){try{S.list=JSON.parse(snap)}catch(e){}save();render();msg.textContent='Undone.'}
+  if(snap){try{if(snap.full)S=JSON.parse(snap.data);else S.list=JSON.parse(snap.data)}catch(e){}save();render();renderHistory();paintLastBk();msg.textContent='Undone.'}
   snap=null;undoBtn.hidden=true;clearTimeout(undoT);
 });
 
@@ -394,30 +480,35 @@ $('addAll').addEventListener('click',()=>{
 });
 
 const today=()=>new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
-function notesHTML(){
+function notesHTML(items=S.list){
   const c='border:1px solid #999;padding:4px 8px;';
   let h=`<table style="border-collapse:collapse"><tr><th style="${c}">Name</th><th style="${c}">Start</th><th style="${c}">End</th><th style="${c}">Difference</th></tr>`;
   SECS.forEach(sec=>{
     h+=`<tr><td style="${c}"><b>${esc(sec.toUpperCase())}</b></td><td style="${c}"></td><td style="${c}"></td><td style="${c}"></td></tr>`;
-    S.list.filter(x=>x.sec===sec).forEach(x=>{h+=`<tr><td style="${c}">${esc(x.name)}</td><td style="${c}">${esc(x.start)}</td><td style="${c}">${esc(x.end)}</td><td style="${c}">${esc(diff(x.start,x.end))}</td></tr>`});
+    items.filter(x=>x.sec===sec).forEach(x=>{h+=`<tr><td style="${c}">${esc(x.name)}</td><td style="${c}">${esc(x.start)}</td><td style="${c}">${esc(x.end)}</td><td style="${c}">${esc(diff(x.start,x.end))}</td></tr>`});
   });
+  const t=totals(items);
+  h+=`<tr><td style="${c}"><b>TOTAL</b></td><td style="${c}"><b>${esc(t.s)}</b></td><td style="${c}"><b>${esc(t.e)}</b></td><td style="${c}"><b>${esc(t.d)}</b></td></tr>`;
   return h+'</table>';
 }
-function outlookHTML(){
+function outlookHTML(items=S.list,label=today()){
   const f='font-family:Calibri,Arial,Helvetica,sans-serif;font-size:14px;';
   const td=f+'border:1px solid #c9d3cd;padding:6px 10px;color:#14201a;';
   const num=td+'text-align:right;';
   const th=f+'border:1px solid #1d4d36;padding:6px 10px;background:#1d4d36;color:#ffffff;font-weight:bold;';
-  let h=`<p style="${f}margin:0 0 8px 0;"><b>Snack Inventory</b>, ${esc(today())}</p><table cellspacing="0" cellpadding="0" style="border-collapse:collapse;${f}"><tr><th style="${th}text-align:left;">Name</th><th style="${th}text-align:right;">Start</th><th style="${th}text-align:right;">End</th><th style="${th}text-align:right;">Difference</th></tr>`;
+  let h=`<p style="${f}margin:0 0 8px 0;"><b>Snack Inventory</b>, ${esc(label)}</p><table cellspacing="0" cellpadding="0" style="border-collapse:collapse;${f}"><tr><th style="${th}text-align:left;">Name</th><th style="${th}text-align:right;">Start</th><th style="${th}text-align:right;">End</th><th style="${th}text-align:right;">Difference</th></tr>`;
   SECS.forEach(sec=>{
     h+=`<tr><td colspan="4" style="${td}background:#eef3ef;font-weight:bold;color:#1d4d36;">${esc(sec)}</td></tr>`;
-    S.list.filter(x=>x.sec===sec).forEach(x=>{h+=`<tr><td style="${td}">${esc(x.name)}</td><td style="${num}">${esc(x.start)}</td><td style="${num}">${esc(x.end)}</td><td style="${num}">${esc(diff(x.start,x.end))}</td></tr>`});
+    items.filter(x=>x.sec===sec).forEach(x=>{h+=`<tr><td style="${td}">${esc(x.name)}</td><td style="${num}">${esc(x.start)}</td><td style="${num}">${esc(x.end)}</td><td style="${num}">${esc(diff(x.start,x.end))}</td></tr>`});
   });
+  const t=totals(items),tt='border-top:2px solid #1d4d36;font-weight:bold;background:#eef3ef;';
+  h+=`<tr><td style="${td}${tt}">Total</td><td style="${num}${tt}">${esc(t.s)}</td><td style="${num}${tt}">${esc(t.e)}</td><td style="${num}${tt}">${esc(t.d)}</td></tr>`;
   return h+'</table>';
 }
-function tsv(title){
+function tsv(title,items=S.list){
   const out=[];if(title)out.push(title,'');out.push('Name\tStart\tEnd\tDifference');
-  SECS.forEach(sec=>{out.push(sec.toUpperCase()+'\t\t\t');S.list.filter(x=>x.sec===sec).forEach(x=>out.push([x.name,x.start,x.end,diff(x.start,x.end)].join('\t')))});
+  SECS.forEach(sec=>{out.push(sec.toUpperCase()+'\t\t\t');items.filter(x=>x.sec===sec).forEach(x=>out.push([x.name,x.start,x.end,diff(x.start,x.end)].join('\t')))});
+  const t=totals(items);out.push(['TOTAL',t.s,t.e,t.d].join('\t'));
   return out.join('\n');
 }
 function viaSelection(html){
@@ -443,7 +534,7 @@ const targets={
 };
 const zeros=()=>S.list.filter(x=>String(x.start??'').trim()!==''&&+x.start===0);
 const zPanel=$('zeroPanel');let pending=null;
-const doCopy=(k,pre)=>{const t=targets[k];return copyRich(t.html(),t.text(),t.where,pre)};
+const doCopy=(k,pre)=>{saveDay(dayKey());const t=targets[k];return copyRich(t.html(),t.text(),t.where,pre)};
 const closeZero=()=>{zPanel.hidden=true;pending=null};
 function startCopy(k){
   const z=zeros();
@@ -466,6 +557,124 @@ $('zRemove').addEventListener('click',async()=>{
 $('zKeep').addEventListener('click',()=>{const k=pending;if(!k)return;closeZero();doCopy(k,'')});
 $('zCancel').addEventListener('click',closeZero);
 
+/* ---- History ---- */
+const pad=n=>String(n).padStart(2,'0');
+function dayKey(dt=new Date()){return `${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())}`}
+function keyDate(k){const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)}
+const dayLabel=(k,yr)=>keyDate(k).toLocaleDateString('en-US',yr?{weekday:'short',month:'short',day:'numeric',year:'numeric'}:{weekday:'short',month:'short',day:'numeric'});
+const hasCounts=items=>items.some(x=>String(x.start??'').trim()!==''||String(x.end??'').trim()!=='');
+function saveDay(k){
+  if(!hasCounts(S.list))return false;
+  const entry={date:k,at:Date.now(),items:S.list.map(({name,sec,start,end})=>({name,sec,start:String(start??''),end:String(end??'')}))};
+  const i=S.history.findIndex(h=>h.date===k);
+  if(i>=0)S.history[i]=entry;else S.history.push(entry);
+  S.history.sort((a,b)=>b.date.localeCompare(a.date));
+  if(S.history.length>365)S.history.length=365;
+  save();renderHistory();return true;
+}
+function soldOf(x){const v=diff(x.start,x.end);return v===''?null:Math.max(0,+v)}
+function renderBest(){
+  $('history').querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.r===S.bestRange)));
+  const cut=S.bestRange?dayKey(new Date(Date.now()-(S.bestRange-1)*864e5)):'';
+  const agg=new Map();
+  S.history.filter(h=>!cut||h.date>=cut).forEach(h=>h.items.forEach(x=>{
+    const s=soldOf(x);if(s==null)return;const k=low(x.name);
+    const a=agg.get(k)||{name:x.name,sold:0};a.sold+=s;agg.set(k,a);
+  }));
+  const top=[...agg.values()].filter(a=>a.sold>0).sort((a,b)=>b.sold-a.sold).slice(0,10);
+  const box=$('best');
+  if(!top.length){box.innerHTML='<p class="empty-note">Nothing yet. Best sellers show up once a saved day has both Start and End counts.</p>';return}
+  const max=top[0].sold;
+  box.innerHTML=top.map(a=>`<div class="bs"><span>${esc(a.name)}</span><b>${a.sold} sold</b><div class="bsb"><i style="width:${Math.max(4,Math.round(a.sold/max*100))}%"></i></div></div>`).join('');
+}
+function dayTable(items){
+  const rowsH=SECS.map(sec=>{
+    const g=items.filter(x=>x.sec===sec);if(!g.length)return '';
+    return `<tr class="sh"><td colspan="4">${esc(sec)}</td></tr>`+g.map(x=>`<tr><td>${esc(x.name)}</td><td class="n">${esc(x.start)}</td><td class="n">${esc(x.end)}</td><td class="n">${esc(diff(x.start,x.end))}</td></tr>`).join('');
+  }).join('');
+  const t=totals(items);
+  return `<table class="dt"><thead><tr><th>Name</th><th class="n">Start</th><th class="n">End</th><th class="n">Diff</th></tr></thead><tbody>${rowsH}<tr class="tot"><td>Total</td><td class="n">${esc(t.s)}</td><td class="n">${esc(t.e)}</td><td class="n">${esc(t.d)}</td></tr></tbody></table>`;
+}
+function renderHistory(){
+  renderBest();
+  const box=$('days');
+  if(!S.history.length){box.innerHTML='<p class="empty-note">No saved days yet.</p>';return}
+  box.innerHTML=S.history.map(h=>{
+    const sold=h.items.reduce((n,x)=>{const s=soldOf(x);return n+(s||0)},0);
+    return `<details class="day" data-date="${esc(h.date)}"><summary>${esc(dayLabel(h.date))}<span>${h.items.length} items &middot; ${sold} sold</span></summary>${dayTable(h.items)}<div class="row dayacts"><button class="sec-btn" type="button" data-act="out">Copy for Outlook</button><button class="pri" type="button" data-act="notes">Copy for Notes</button><button class="ghost" type="button" data-act="del">Delete</button></div></details>`;
+  }).join('');
+}
+$('history').querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;S.bestRange=+b.dataset.r;save();renderBest()});
+$('days').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-act]');if(!b)return;
+  const k=b.closest('details').dataset.date,h=S.history.find(x=>x.date===k);if(!h)return;
+  if(b.dataset.act==='out'){const lb=dayLabel(k,true);copyRich(outlookHTML(h.items,lb),tsv('Snack Inventory, '+lb,h.items),'an Outlook email');return}
+  if(b.dataset.act==='notes'){copyRich(notesHTML(h.items),tsv('',h.items),'a note');return}
+  if(b.dataset.act==='del'){
+    if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Tap again to delete';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Delete'}},4000);return}
+    takeSnap(true);S.history=S.history.filter(x=>x.date!==k);save();renderHistory();withUndo(`Deleted ${dayLabel(k)} from History.`);
+  }
+});
+$('saveToday').addEventListener('click',()=>{msg.textContent=saveDay(dayKey())?`Saved ${dayLabel(dayKey())} to History.`:'Nothing to save yet. Enter some counts first.'});
+$('goHist').addEventListener('click',()=>{try{$('history').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}});
+$('goBack').addEventListener('click',()=>{try{$('backup').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}});
+
+/* ---- New day ---- */
+$('newDay').addEventListener('click',()=>{
+  closePanel();closeZero();
+  if(!S.list.some(x=>String(x.end??'').trim()!=='')){msg.textContent='Enter some End counts first. New day moves them into Start.';return}
+  saveDay(S.editedOn||dayKey());
+  takeSnap(true);
+  S.list.forEach(x=>{
+    if(String(x.end??'').trim()!==''){x.start=x.end;const sv=S.saved.find(s=>low(s.name)===low(x.name));if(sv)sv.start=x.end}
+    x.end='';
+  });
+  S.editedOn=dayKey();save();render();
+  withUndo('Counts saved to History. End counts moved to Start.');
+});
+
+/* ---- Backup and restore ---- */
+const MARK='INVBACKUP1:';
+function makeBackup(){return MARK+btoa(unescape(encodeURIComponent(JSON.stringify({v:1,at:Date.now(),list:S.list,saved:S.saved,history:S.history}))))}
+function readBackup(txt){
+  const i=String(txt).indexOf(MARK);if(i<0)throw new Error('mark');
+  const b64=txt.slice(i+MARK.length).replace(/[^A-Za-z0-9+/=]/g,'');
+  const o=JSON.parse(decodeURIComponent(escape(atob(b64))));
+  if(!o||!Array.isArray(o.list)||!Array.isArray(o.saved))throw new Error('shape');
+  return o;
+}
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);const ok=document.execCommand('copy');ta.remove();return ok}catch(e){return false}
+}
+function paintLastBk(){
+  const el=$('lastBk');if(!el)return;
+  el.textContent=S.lastBackup?`Last backup: ${new Date(S.lastBackup).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}.`:'No backup yet.';
+}
+$('copyBk').addEventListener('click',async()=>{
+  const t=makeBackup(),out=$('backupOut');
+  const ok=await copyText(t);
+  S.lastBackup=Date.now();save();paintLastBk();
+  if(ok){out.hidden=true;msg.textContent='';$('copyBk').textContent='Copied! Paste it into a note';setTimeout(()=>{$('copyBk').textContent='Copy backup'},3000)}
+  else{out.hidden=false;out.value=t;try{out.focus();out.select()}catch(e){}}
+});
+$('restoreBtn').addEventListener('click',()=>{
+  const box=$('restoreIn');let o;
+  try{o=readBackup(box.value)}catch(e){msg.textContent="That doesn't look like a backup. Paste the whole block, starting with INVBACKUP1.";try{$('backup').scrollIntoView({block:'nearest'})}catch(_){}return}
+  takeSnap(true);
+  const clean=x=>({name:String(x.name||'').trim(),sec:SECS.includes(x.sec)?x.sec:SECS[0],start:String(x.start??''),end:String(x.end??'')});
+  S.list=o.list.map(x=>({id:x.id||uid(),...clean(x)})).filter(x=>x.name);
+  S.saved=o.saved.map(x=>{const c=clean(x);return {name:c.name,sec:c.sec,start:c.start}}).filter(x=>x.name);
+  S.history=Array.isArray(o.history)?o.history.filter(h=>h&&/^\d{4}-\d\d-\d\d$/.test(h.date)&&Array.isArray(h.items)).map(h=>({date:h.date,at:h.at||0,items:h.items.map(clean).filter(x=>x.name)})):[];
+  save();render();renderHistory();box.value='';
+  withUndo(`Backup restored: ${S.list.length} items and ${S.history.length} saved day${S.history.length===1?'':'s'}.`);
+  try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){}
+});
+
+/* ---- Works offline once opened (on the hosted site) ---- */
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
+
 /* Count boxes: digits only, and the cursor lands after the number when tapped */
 document.addEventListener('input',e=>{const t=e.target;if(!(t.matches&&t.matches('input[data-num]')))return;const v=t.value.replace(/[^0-9]/g,'');if(v!==t.value)t.value=v},true);
 const toEnd=t=>{try{const L=t.value.length;t.setSelectionRange(L,L)}catch(_){}};
@@ -473,7 +682,7 @@ document.addEventListener('focusin',e=>{const t=e.target;if(!(t.matches&&t.match
 ['mouseup','touchend','click'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t.matches&&t.matches('input[data-num]')&&t._fresh){setTimeout(()=>toEnd(t),0);if(ev==='click')t._fresh=false}}));
 document.addEventListener('focusout',e=>{if(e.target)e.target._fresh=false});
 
-render();
+render();renderHistory();paintLastBk();
 }
 </script>
 </body>
