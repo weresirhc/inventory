@@ -66,6 +66,7 @@ body.editing tr.tot{display:none}
 .seg button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
 .bs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .bs b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.bs .of{font-weight:400;color:var(--muted);font-size:14px}
 .bsb{grid-column:1/-1;height:6px;border-radius:3px;background:var(--sec);overflow:hidden}
 .bsb i{display:block;height:100%;border-radius:3px;background:var(--acc)}
 details.day{border-bottom:1px solid var(--line)}
@@ -192,7 +193,11 @@ textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     <p class="hint">A day is saved each time you copy for Notes or Outlook, or tap New day. One entry per day, and the latest copy wins.</p>
     <div class="row" style="margin-bottom:6px"><button id="saveToday" class="sec-btn" type="button">Save today now</button></div>
     <h3>Best sellers</h3>
-    <div class="seg" role="group" aria-label="Best sellers range">
+    <div class="seg" id="bestMode" role="group" aria-label="Rank best sellers by">
+      <button type="button" data-m="qty">Most sold</button>
+      <button type="button" data-m="pct">Sell-through %</button>
+    </div>
+    <div class="seg" id="bestRange" role="group" aria-label="Best sellers range">
       <button type="button" data-r="7">Last 7 days</button>
       <button type="button" data-r="30">Last 30 days</button>
       <button type="button" data-r="0">All</button>
@@ -253,6 +258,7 @@ try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
 if(!S||!Array.isArray(S.list)||!Array.isArray(S.saved))S=seed();
 if(!Array.isArray(S.history))S.history=[];
 if(![7,30,0].includes(S.bestRange))S.bestRange=7;
+if(!['qty','pct'].includes(S.bestMode))S.bestMode='qty';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 save();
 
@@ -574,18 +580,27 @@ function saveDay(k){
 }
 function soldOf(x){const v=diff(x.start,x.end);return v===''?null:Math.max(0,+v)}
 function renderBest(){
-  $('history').querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.r===S.bestRange)));
+  $('bestRange').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.r===S.bestRange)));
+  $('bestMode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===S.bestMode)));
   const cut=S.bestRange?dayKey(new Date(Date.now()-(S.bestRange-1)*864e5)):'';
   const agg=new Map();
   S.history.filter(h=>!cut||h.date>=cut).forEach(h=>h.items.forEach(x=>{
     const s=soldOf(x);if(s==null)return;const k=low(x.name);
-    const a=agg.get(k)||{name:x.name,sold:0};a.sold+=s;agg.set(k,a);
+    const a=agg.get(k)||{name:x.name,sold:0,stock:0};a.sold+=s;a.stock+=+x.start;agg.set(k,a);
   }));
-  const top=[...agg.values()].filter(a=>a.sold>0).sort((a,b)=>b.sold-a.sold).slice(0,10);
+  const pct=S.bestMode==='pct';
+  let top=[...agg.values()].filter(a=>a.sold>0&&a.stock>0);
+  top.forEach(a=>{a.rate=a.sold/a.stock});
+  top.sort(pct?(a,b)=>b.rate-a.rate||b.sold-a.sold:(a,b)=>b.sold-a.sold||b.rate-a.rate);
+  top=top.slice(0,10);
   const box=$('best');
   if(!top.length){box.innerHTML='<p class="empty-note">Nothing yet. Best sellers show up once a saved day has both Start and End counts.</p>';return}
   const max=top[0].sold;
-  box.innerHTML=top.map(a=>`<div class="bs"><span>${esc(a.name)}</span><b>${a.sold} sold</b><div class="bsb"><i style="width:${Math.max(4,Math.round(a.sold/max*100))}%"></i></div></div>`).join('');
+  box.innerHTML=top.map(a=>{
+    const label=pct?`${Math.round(a.rate*100)}% <span class="of">(${a.sold} of ${a.stock})</span>`:`${a.sold} sold`;
+    const w=pct?a.rate*100:a.sold/max*100;
+    return `<div class="bs"><span>${esc(a.name)}</span><b>${label}</b><div class="bsb"><i style="width:${Math.max(4,Math.round(w))}%"></i></div></div>`;
+  }).join('');
 }
 function dayTable(items){
   const rowsH=SECS.map(sec=>{
@@ -604,7 +619,8 @@ function renderHistory(){
     return `<details class="day" data-date="${esc(h.date)}"><summary>${esc(dayLabel(h.date))}<span>${h.items.length} items &middot; ${sold} sold</span></summary>${dayTable(h.items)}<div class="row dayacts"><button class="sec-btn" type="button" data-act="out">Copy for Outlook</button><button class="pri" type="button" data-act="notes">Copy for Notes</button><button class="ghost" type="button" data-act="del">Delete</button></div></details>`;
   }).join('');
 }
-$('history').querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;S.bestRange=+b.dataset.r;save();renderBest()});
+$('bestRange').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;S.bestRange=+b.dataset.r;save();renderBest()});
+$('bestMode').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;S.bestMode=b.dataset.m;save();renderBest()});
 $('days').addEventListener('click',e=>{
   const b=e.target.closest('button[data-act]');if(!b)return;
   const k=b.closest('details').dataset.date,h=S.history.find(x=>x.date===k);if(!h)return;
